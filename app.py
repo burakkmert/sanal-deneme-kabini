@@ -100,8 +100,10 @@ with gr.Blocks(title="Sanal Deneme Kabini") as demo:
                 "Sonuçlar yapay zekâ ile üretilir.")
     with gr.Row():
         with gr.Column(scale=1, min_width=340):
-            kisi = gr.Image(label="Kişi fotoğrafı", type="pil", height=360)
-            kiyafet = gr.Image(label="Kıyafet fotoğrafı (üst giyim)", type="pil", height=300)
+            with gr.Row():
+                kisi = gr.Image(label="Kişi fotoğrafı", type="pil", height=260)
+                kiyafet = gr.Image(label="Kıyafet (üst giyim)", type="pil", height=260)
+            
             analiz_metni = gr.Markdown()
             kol = gr.Radio(KOL, value="long", label="Yeni kıyafetin kolu")
             etek = gr.Slider(0, 120, value=35, step=5, label="Etek payı (piksel)",
