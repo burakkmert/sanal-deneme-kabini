@@ -195,8 +195,8 @@ scripts/           yukarıdaki beş script
 - [ ] Daha büyük test seti ve birden fazla seed ile karşılaştırma
 - [ ] VITON-HD test setinde sayısal değerlendirme (SSIM, LPIPS)
 - [ ] Alt giyim, elbise ve katmanlı kıyafet
-- [ ] Gradio arayüzü
-- [ ] Birim testleri
+- [x] Gradio arayüzü (app.py)
+- [x] Birim testleri (`python -m pytest -q`, GPU gerekmez)
 
 ## 📜 Lisans ve kaynaklar
 
