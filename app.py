@@ -95,14 +95,16 @@ def dene(kisi, kiyafet, kol, etek, karsilastir, adim, cfg, seed):
     return sonuc, panel, durum, gr.Tabs(selected="sonuc")
 
 
+
 with gr.Blocks(title="Sanal Deneme Kabini") as demo:
     gr.Markdown("## 👕 Sanal Deneme Kabini · <small>CatVTON + kıyafete göre maske düzeltmesi. "
                 "Sonuçlar yapay zekâ ile üretilir.</small>")
+    
     with gr.Row():
         with gr.Column(scale=1, min_width=340):
             with gr.Row():
-                kisi = gr.Image(label="Kişi fotoğrafı", type="pil", height=260)
-                kiyafet = gr.Image(label="Kıyafet (üst giyim)", type="pil", height=260)
+                kisi = gr.Image(label="Kişi fotoğrafı", type="pil", height=220)
+                kiyafet = gr.Image(label="Kıyafet (üst giyim)", type="pil", height=220)
             
             analiz_metni = gr.Markdown()
             kol = gr.Radio(KOL, value="long", label="Yeni kıyafetin kolu")
@@ -120,11 +122,11 @@ with gr.Blocks(title="Sanal Deneme Kabini") as demo:
         with gr.Column(scale=2, min_width=480):
             with gr.Tabs() as sekmeler:
                 with gr.Tab("Sonuç", id="sonuc"):
-                    sonuc_resmi = gr.Image(show_label=False, interactive=False, height=560)
+                    sonuc_resmi = gr.Image(show_label=False, interactive=False, height=560, width=420)
                 with gr.Tab("Ayrıntı", id="ayrinti"):
-                    panel_resmi = gr.Image(show_label=False, interactive=False, height=560)
+                    panel_resmi = gr.Image(show_label=False, interactive=False, height=480, elem_id="panel_resmi")
             durum = gr.Markdown()
-
+            
     kiyafet.change(analiz, kiyafet, [kol, etek, analiz_metni])
     btn_onizle.click(onizle, [kisi, kiyafet, kol, etek], [panel_resmi, durum, sekmeler])
     btn_dene.click(dene, [kisi, kiyafet, kol, etek, karsilastir, adim, cfg, seed],

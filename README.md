@@ -138,6 +138,7 @@ Test seti 17 fotoğraf (6 kısa kol, 7 uzun kol, 4 kolsuz), alışveriş siteler
 - **Tek seed:** Karşılaştırmalar seed 42 ile yapıldı. Bulguların bir kısmı şans payı içerebilir.
 - **Sadece üst giyim:** Alt giyim, elbise ve katmanlı kıyafet (iç/dış) için düzeltme yok.
 - **Segmentasyon:** Boğazlı kazak gibi durumlarda ayrıştırıcılar yanılıyor. Melez yaklaşım bu hatalara dayanıklı, ama çıplak kol koruması yine haritalara güveniyor.
+- **Aynı renkten aynı renge geçiş:** Siyah gömlekli kişiye siyah tişört giydirildiğinde sonuç gri çıktı; aynı tişört lacivert atletli kişide siyah çıktı. CFG'yi 2,5'ten 4,5'e çıkarmak rengi koyulaştırdı ama tam siyaha ulaştırmadı.
 
 ## 🔧 Kurulum
 
