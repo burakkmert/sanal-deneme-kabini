@@ -60,7 +60,7 @@ def onizle(kisi, kiyafet, kol, etek):
     kisi_h, _, orijinal, melez, notlar = maskeleri_hazirla(kisi, kiyafet, kol, etek)
     panel = yan_yana([boya(kisi_h, orijinal, MAVI), boya(kisi_h, melez, KIRMIZI)],
                      ["ORIJINAL MASKE", "MELEZ MASKE"])
-    return panel, "**Düzeltmeler:** " + ("; ".join(notlar) or "yok (maske orijinalle aynı)")
+    return panel, "**Düzeltmeler:** " + ("; ".join(notlar) or "yok (maske orijinalle aynı)"), gr.Tabs(selected="ayrinti")
 
 
 def dene(kisi, kiyafet, kol, etek, karsilastir, adim, cfg, seed):
@@ -92,12 +92,12 @@ def dene(kisi, kiyafet, kol, etek, karsilastir, adim, cfg, seed):
 
     durum = (f"**Süre:** {bilgi['saniye']} sn · **VRAM:** {bilgi['vram_gb']} GB · "
              f"**Düzeltmeler:** {'; '.join(notlar) or 'yok'}\n\nKaydedildi: `{klasor}`")
-    return sonuc, panel, durum
+    return sonuc, panel, durum, gr.Tabs(selected="sonuc")
 
 
 with gr.Blocks(title="Sanal Deneme Kabini") as demo:
-    gr.Markdown("# 👕 Sanal Deneme Kabini\nCatVTON + kıyafete göre maske düzeltmesi. "
-                "Sonuçlar yapay zekâ ile üretilir.")
+    gr.Markdown("## 👕 Sanal Deneme Kabini · <small>CatVTON + kıyafete göre maske düzeltmesi. "
+                "Sonuçlar yapay zekâ ile üretilir.</small>")
     with gr.Row():
         with gr.Column(scale=1, min_width=340):
             with gr.Row():
@@ -118,14 +118,17 @@ with gr.Blocks(title="Sanal Deneme Kabini") as demo:
                 btn_onizle = gr.Button("Maskeyi önizle")
                 btn_dene = gr.Button("Dene", variant="primary")
         with gr.Column(scale=2, min_width=480):
-            sonuc_resmi = gr.Image(label="Sonuç", interactive=False, height=560)
+            with gr.Tabs() as sekmeler:
+                with gr.Tab("Sonuç", id="sonuc"):
+                    sonuc_resmi = gr.Image(show_label=False, interactive=False, height=560)
+                with gr.Tab("Ayrıntı", id="ayrinti"):
+                    panel_resmi = gr.Image(show_label=False, interactive=False, height=560)
             durum = gr.Markdown()
-            panel_resmi = gr.Image(label="Ayrıntı", interactive=False)
 
     kiyafet.change(analiz, kiyafet, [kol, etek, analiz_metni])
-    btn_onizle.click(onizle, [kisi, kiyafet, kol, etek], [panel_resmi, durum])
+    btn_onizle.click(onizle, [kisi, kiyafet, kol, etek], [panel_resmi, durum, sekmeler])
     btn_dene.click(dene, [kisi, kiyafet, kol, etek, karsilastir, adim, cfg, seed],
-                   [sonuc_resmi, panel_resmi, durum])
+                   [sonuc_resmi, panel_resmi, durum, sekmeler])
 
 if __name__ == "__main__":
     demo.queue(max_size=4).launch(inbrowser=True, show_error=True)
