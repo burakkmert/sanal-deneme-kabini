@@ -161,6 +161,16 @@ Bu script CatVTON'un sanal ortamını açar ve yerini `CATVTON_DIR` değişkenin
 
 ## 🚀 Kullanım
 
+**Arayüz:**
+
+```powershell
+python app.py
+```
+
+Tarayıcıda açılan sayfada kişi ve kıyafet fotoğrafını yükle. Kol boyu ve etek payı otomatik doldurulur, istersen değiştir. "Maskeyi önizle" ile maskeyi gör, "Dene" ile üret.
+
+**Komut satırı:**
+
 ```powershell
 python scripts\03_uretim_karsilastir.py --kisi KISI.jpg --kiyafet KIYAFET.jpg
 ```

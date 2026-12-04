@@ -96,7 +96,7 @@ def dene(kisi, kiyafet, kol, etek, karsilastir, adim, cfg, seed):
 
 
 
-with gr.Blocks(title="Sanal Deneme Kabini") as demo:
+with gr.Blocks(title="Sanal Deneme Kabini", theme=gr.themes.Soft(primary_hue="orange")) as demo:
     gr.Markdown("## 👕 Sanal Deneme Kabini · <small>CatVTON + kıyafete göre maske düzeltmesi. "
                 "Sonuçlar yapay zekâ ile üretilir.</small>")
     
