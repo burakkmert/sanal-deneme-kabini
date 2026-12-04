@@ -224,3 +224,5 @@ outputs/
 *.safetensors
 
 densepose_/
+
+*.zip

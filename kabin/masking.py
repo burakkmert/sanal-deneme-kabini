@@ -272,7 +272,9 @@ def build_hybrid_mask(baseline, maps, sleeve="long", hem_px=0, bare_min=0.8):
 
     # 2) Çıplak kol koruması (sadece güvenliyken)
     parts = {"long": [], "short": ["forearms"], "sleeveless": ["big_arms", "forearms"]}[sleeve]
-    if parts and all(bare_ratio(maps, part, old) >= bare_min for part in parts):
+    oranlar = {part: bare_ratio(maps, part, old) for part in parts}
+    oran_yazi = ", ".join(f"{p} %{o * 100:.0f}" for p, o in oranlar.items())
+    if parts and all(o >= bare_min for o in oranlar.values()):
         arm = np.zeros(maps.shape, dtype=bool)
         for part in parts:
             arm |= b(part)
@@ -283,9 +285,9 @@ def build_hybrid_mask(baseline, maps, sleeve="long", hem_px=0, bare_min=0.8):
         remove = dilate(arm, round(30 * scale)) & ~dilate(keep, round(20 * scale))
         mask = mask & ~(remove | arm)
         mask = open_thin(mask, round(8 * scale))
-        notes.append("çıplak kol korundu: " + ", ".join(parts))
+        notes.append(f"çıplak kol korundu ({oran_yazi})")
     elif parts:
-        notes.append("kol kumaşla kaplı: orijinal maske korundu")
+        notes.append(f"kol kumaşla kaplı: orijinal maske korundu ({oran_yazi} çıplak, eşik %{bare_min * 100:.0f})")
 
     # 3) Kopuk lekeler
     mask = remove_small(mask, 0.002)
